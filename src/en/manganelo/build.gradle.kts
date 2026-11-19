@@ -6,7 +6,7 @@ plugins {
 
 keiyoushi {
     name = "Manganato"
-    versionCode = 7
+    versionCode = 11
     contentWarning = ContentWarning.MIXED
     libVersion = "1.6"
     theme = "mangabox"
@@ -15,7 +15,7 @@ keiyoushi {
         lang = "en"
         baseUrl {
             mirrors(
-                "https://www.natomanga.com",
+                "https://www.natumanga.com",
                 "https://www.nelomanga.net",
                 "https://www.manganato.gg",
             )
