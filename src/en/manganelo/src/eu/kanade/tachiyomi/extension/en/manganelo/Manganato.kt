@@ -109,10 +109,7 @@ abstract class Manganato : MangaBox() {
                 "completed" -> SManga.COMPLETED
                 else -> SManga.UNKNOWN
             }
-            genre = document.select("a[href^=\"/genre/\"]")
-                .filterNot { it.attr("href") == "/genre/all" }
-                .joinToString { it.text() }
-                .takeIf { it.isNotBlank() }
+            genre = mangaGenres(document)
         }
     }
 
@@ -182,6 +179,15 @@ abstract class Manganato : MangaBox() {
         ?.text()
         ?.trim()
         ?.takeIf { it.isNotEmpty() }
+
+    // Detail pages also render a site-wide genre menu as a list of links; only the chips next
+    // to the description belong to the manga.
+    private fun mangaGenres(document: Document): String? = document
+        .select("a[href^=\"/genre/\"]")
+        .filterNot { it.attr("href") == "/genre/all" }
+        .filterNot { anchor -> anchor.parents().any { it.tagName() == "li" } }
+        .joinToString { it.text() }
+        .takeIf { it.isNotBlank() }
 
     private fun parseApiDate(value: String?): Long {
         if (value.isNullOrBlank()) return 0L
